@@ -1590,18 +1590,16 @@ button {
 }
 
 .s5-editorial {
+  width: 100%;
   max-width: min(560px, 48vw);
   text-align: left;
 }
 
 .s5-pillars {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   margin-bottom: 18px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -1611,7 +1609,8 @@ button {
   font-size: clamp(32px, 3.8vw, 56px);
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 1.07;
+  line-height: 1.22;
+  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -1621,70 +1620,49 @@ button {
   font-weight: 600;
   line-height: 1.38;
   color: #e2e8f0;
+  overflow-wrap: anywhere;
 }
-
-.s5-sub {
-  margin: 0 0 14px;
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
-#s5-size-inline { white-space: nowrap; }
 
 .file-comparison {
-  margin: 0 0 16px;
+  margin: 0;
   color: var(--ink-secondary);
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 16px;
+  line-height: 1.4;
 }
-.file-comparison figcaption { margin-bottom: 8px; }
-.file-comparison strong { color: var(--ink); }
 .file-row {
-  display: grid;
-  grid-template-columns: 10.5em 1fr 5.6em;
-  align-items: center;
-  gap: 10px;
-  min-height: 27px;
-  font-weight: 600;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
 }
-.file-row i {
-  width: var(--share);
-  height: 6px;
-  border-radius: 3px;
-  background: currentColor;
-  opacity: .65;
+.file-row dt {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 1.125em;
+  font-weight: 700;
 }
-.file-row b { text-align: right; white-space: nowrap; }
-.file-row:last-of-type, .file-comparison output { color: var(--emerald); }
-.file-row:last-of-type i { opacity: 1; }
-.file-comparison p { margin: 8px 0 0; color: var(--ink); font-weight: 700; }
+.file-row b { white-space: nowrap; font-weight: inherit; }
+.file-row dd { margin: 3px 0 0; text-wrap: pretty; }
+.file-row:last-child dt { color: var(--emerald); }
+.file-row:last-child dd { color: var(--ink); }
+.s5-punchline {
+  margin: 10px 0 22px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--ink);
+}
+.s5-punchline strong { display: block; color: var(--emerald); }
 @media (prefers-reduced-motion: no-preference) {
   #scene5-overlay.is-visible .file-row,
-  #scene5-overlay.is-visible .file-comparison p {
+  #scene5-overlay.is-visible .s5-punchline > * {
     animation: reveal-size .34s ease-out both;
     animation-delay: .25s;
   }
-  #scene5-overlay.is-visible .file-row:nth-of-type(2) { animation-delay: .55s; }
-  #scene5-overlay.is-visible .file-row:last-of-type { animation-delay: .9s; }
-  #scene5-overlay.is-visible .file-comparison p { animation-delay: 1.2s; }
+  #scene5-overlay.is-visible .file-row:last-child { animation-delay: .6s; }
+  #scene5-overlay.is-visible .s5-punchline span { display: block; animation-delay: 1s; }
+  #scene5-overlay.is-visible .s5-punchline strong { animation-delay: 1.35s; }
   @keyframes reveal-size { from { opacity: 0; transform: translateY(5px); } }
-}
-
-.s5-meta-badge {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  text-align: center;
-  text-wrap: balance;
-  gap: 10px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(12, 19, 34, 0.85);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--emerald);
-  margin-bottom: 28px;
 }
 
 .s5-actions {
@@ -3232,12 +3210,6 @@ button {
     max-width: 100%;
   }
 
-  .s5-pillars {
-    font-size: 10px;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-
   .s5-editorial h2 {
     font-size: clamp(25px, 7.2vw, 34px);
     margin-bottom: 10px;
@@ -3246,17 +3218,6 @@ button {
   .s5-callback {
     font-size: 14px;
     margin-bottom: 8px;
-  }
-
-  .s5-sub {
-    font-size: 12px;
-    margin-bottom: 14px;
-  }
-
-  .s5-meta-badge {
-    font-size: 10.5px;
-    padding: 5px 11px;
-    margin-bottom: 16px;
   }
 
   .s5-btn-primary,
@@ -3457,9 +3418,7 @@ button {
   .pptx-stack { gap: 4px; }
   .pptx-layer { padding: 6px 9px; font-size: 13px; }
   .pptx-footer { gap: 3px; padding-top: 5px; }
-  .s5-pillars { letter-spacing: 0; }
   .s5-editorial h2 { font-size: 24px; }
-  .s5-meta-badge, .s5-sub { margin-bottom: 8px; }
 }
 
 @media (orientation: landscape) and (max-width: 1024px) and (max-height: 540px) {
@@ -3530,8 +3489,7 @@ button {
   }
   .s5-editorial { width: 52%; }
   .s5-editorial h2 { font-size: 22px; margin-bottom: 6px; }
-  .s5-callback, .s5-sub { font-size: 12px; line-height: 1.32; margin-bottom: 6px; }
-  .s5-pillars, .s5-meta-badge { display: none; }
+  .s5-callback { font-size: 12px; line-height: 1.32; margin-bottom: 6px; }
   .s5-actions { gap: 5px; }
   .s5-actions button { font-size: 12px; }
   .session-banner { max-width: calc(100vw - var(--edge) - var(--side)); }
@@ -3544,36 +3502,36 @@ button {
 }
 
 @media (max-width: 860px), (max-height: 800px) {
-  .s5-pillars, .s5-sub .s5-recap { display: none; }
-  .s5-sub { margin-bottom: 8px; }
-  .s5-sub::first-letter { text-transform: uppercase; }
-  .s5-meta-badge { margin-bottom: 12px; }
-  .file-comparison { font-size: 13px; margin-bottom: 10px; }
-  .file-row { min-height: 23px; gap: 6px; }
-  .file-comparison figcaption { margin-bottom: 4px; }
-  .file-comparison p { margin-top: 4px; }
+  .s5-pillars { display: none; }
+  .file-comparison { font-size: 14px; line-height: 1.32; }
+  .file-row { padding: 8px 0; }
+  .s5-punchline { font-size: 21px; margin: 6px 0 14px; }
 }
 @media (max-width: 500px) and (max-height: 780px), (max-height: 680px) {
-  .s5-meta-badge { display: none; }
   .s5-callback { font-size: 13px; }
   .s5-editorial h2 { margin-bottom: 6px; }
-  .file-comparison { font-size: 12px; }
-  .file-row { min-height: 20px; }
+  .file-comparison { font-size: 13px; }
+  .file-row { padding: 6px 0; }
+  .file-row dd { margin-top: 2px; }
+  .s5-punchline { font-size: 18px; margin: 4px 0 10px; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
-  .s5-sub { display: none; }
+  .file-comparison { font-size: 12px; }
+  .file-row { padding: 4px 0; }
+  .s5-punchline { font-size: 16px; margin: 3px 0 8px; }
   .s5-actions { grid-template-columns: 1.25fr .85fr 1fr; }
   #btn-export-session-s5 { grid-column: auto; }
   .s5-actions button { line-height: 1.15; white-space: normal; }
 }
 @media (max-width: 360px) and (max-height: 620px) {
   .pptx-bullet-sub { display: none; }
-  .s5-sub { display: none; }
+  .file-comparison { font-size: 12px; }
   .s5-editorial h2 { font-size: 21px; }
 }
 @media (orientation: landscape) and (max-height: 360px) {
   .s5-callback { display: none; }
-  .s5-editorial h2 { font-size: 19px; }
+  .s5-editorial h2 { font-size: 19px; line-height: 1.14; }
+  .file-row { padding: 3px 0; }
 }
 
   </style>
@@ -3724,20 +3682,20 @@ button {
   <!-- SCENE 5: APPLE-KEYNOTE ASYMMETRIC MIC-DROP CLOSER -->
   <section id="scene5-overlay" aria-label="Closing Takeaway">
     <div class="s5-editorial">
-      <div class="s5-pillars">
-        <span>Slides</span>&middot;<span>Real-Time Motion</span>&middot;<span>3D</span>&middot;<span>Live App</span>
-      </div>
+      <div id="s5-file-badge" class="s5-pillars tabular">Runs offline</div>
       <h2>Stop pitching screenshots of the future.</h2>
       <p id="s5-callback" class="s5-callback">The five layers on slide one are a working 3D model.</p>
-      <p class="s5-sub"><span class="s5-recap">The entire demo runs locally in </span><strong id="s5-size-inline">under 1 MB</strong>. One HTML file. No backend. No pre-rendered video.</p>
-      <figure class="file-comparison tabular">
-        <figcaption><strong>Why 18?</strong> Both PowerPoint decks use the same 18 Full HD screenshots, one per slide.</figcaption>
-        <div class="file-row" data-bytes="4201655"><span>PowerPoint &middot; JPEG</span><i aria-hidden="true"></i><b></b></div>
-        <div class="file-row" data-bytes="11877451"><span>PowerPoint &middot; PNG</span><i aria-hidden="true"></i><b></b></div>
-        <div class="file-row"><span>Interactive HTML</span><i aria-hidden="true"></i><b></b></div>
-        <p>The PNG deck is <output id="png-ratio"></output> the size of this live demo.</p>
-      </figure>
-      <div id="s5-file-badge" class="s5-meta-badge tabular">1 OFFLINE HTML FILE</div>
+      <dl class="file-comparison tabular">
+        <div class="file-row">
+          <dt>Our PowerPoint decks <b>4.20&ndash;11.88 MB</b></dt>
+          <dd>Static Full HD screenshots (JPEG or PNG).</dd>
+        </div>
+        <div class="file-row">
+          <dt>One offline HTML file <b id="s5-size-inline"></b></dt>
+          <dd>3D, motion, sound and a live app. Simulate failures and test ROI with your data.</dd>
+        </div>
+      </dl>
+      <p class="s5-punchline"><span id="s5-size-claim">Less than one megabyte.</span> <strong>More than a presentation.</strong></p>
       <div class="s5-actions">
         <button type="button" id="btn-export-session-s5" class="s5-btn-primary">Export Session (.html)</button>
         <button type="button" id="btn-free-explore" class="s5-btn-secondary">Explore 3D</button>
@@ -8425,22 +8383,15 @@ function formatMegabytes(bytes){return `${(bytes/1_000_000).toFixed(2)} MB`}
 function updateBundleSize(){
   const bytes=performance.getEntriesByType('navigation')[0]?.decodedBodySize||new Blob([Mf]).size;
   w.bundleSizeLabel=formatMegabytes(bytes);
-  if(lf)lf.textContent=bytes<1_000_000?'under 1 MB':w.bundleSizeLabel;
-  const rows=document.querySelectorAll('.file-comparison .file-row');
-  const pngBytes=Number(rows[1].dataset.bytes);
-  for(const row of rows){
-    const size=Number(row.dataset.bytes)||bytes;
-    row.querySelector('b').textContent=formatMegabytes(size);
-    row.style.setProperty('--share',`${100*size/Math.max(pngBytes,bytes)}%`);
-  }
-  document.getElementById('png-ratio').textContent=`${(pngBytes/bytes).toFixed(1)}\u00d7`;
+  lf.textContent=w.bundleSizeLabel;
+  document.getElementById('s5-size-claim').textContent=bytes<1_000_000?'Less than one megabyte.':'One offline file.';
   If();
 }
 function If(){
   const fps=showFrameRate?` \xB7 ${w.measuredFps} FPS`:'';
   const label=`1 OFFLINE HTML FILE \xB7 ${w.bundleSizeLabel}`;
   if(of)of.textContent=label+fps;
-  if(af)af.textContent=`${label} \xB7 ${ny()} EXTERNAL REQUESTS${fps}`;
+  if(af)af.textContent=`No backend \xB7 No pre-rendered video \xB7 ${ny()} external requests${fps}`;
 }
 updateBundleSize();
 window.addEventListener('load',updateBundleSize,{once:true});
